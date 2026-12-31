@@ -77,3 +77,16 @@ Customize settings, save, or export the document.
 
 License
 Licensed under the MIT License by George Nyamema © 2025
+
+## Secure Document Intelligence Copilot (offline RAG)
+
+The additive local copilot provides tenant-isolated document retrieval, BM25 + dense LSA and reranking, exact source citations, abstention, conflict review, authentication and a browser dashboard. It has no dependency on a paid API or the original editor's heavyweight generation models.
+
+Run it independently on port 8081 from the repository root:
+
+```sh
+pip install -r rag_copilot/requirements.txt
+python -m uvicorn rag_copilot.app:app --host 127.0.0.1 --port 8081
+```
+
+See [copilot documentation and reproduced 200-query benchmark](rag_copilot/README.md) for setup, limitations, metrics and tests. Existing document editor functionality is retained; configure a unique persistent `JWT_SECRET` for legacy multi-worker or restarted sessions.
