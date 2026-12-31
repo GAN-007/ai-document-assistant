@@ -1,10 +1,12 @@
 from pydantic_settings import BaseSettings
+from pydantic import Field
+import secrets
 
 class Config(BaseSettings):
     # Application metadata
     app_name: str = "AI Document Assistant"
     api_version: str = "1.0.0"
-    jwt_secret: str = "your-secret-key-here"
+    jwt_secret: str = Field(default_factory=lambda: secrets.token_urlsafe(48))
 
     # File processing settings
     max_file_size: int = 10 * 1024 * 1024  # 10MB
